@@ -21,7 +21,7 @@ class LoaderView: UIView {
     }
     
     private func commonInit() {
-        let animationView = LottieAnimationView(name: "fish")
+        let animationView = LottieAnimationView(name: "404")
         animationView.frame = CGRect(x: 0, y: 0, width: 400, height: 400)
         animationView.center = self.center
         animationView.contentMode = .scaleAspectFill
@@ -32,8 +32,8 @@ class LoaderView: UIView {
         NSLayoutConstraint.activate([
             animationView.centerXAnchor.constraint(equalTo: self.centerXAnchor),
             animationView.centerYAnchor.constraint(equalTo: self.centerYAnchor),
-            animationView.widthAnchor.constraint(equalToConstant: 280),
-            animationView.heightAnchor.constraint(equalToConstant: 108)
+            animationView.widthAnchor.constraint(equalToConstant: 200),
+            animationView.heightAnchor.constraint(equalToConstant: 200)
         ])
     }
 
