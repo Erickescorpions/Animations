@@ -6,6 +6,23 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		6A8A65282ED8222500FDC6BC /* Lottie in Frameworks */ = {isa = PBXBuildFile; productRef = 6A8A65272ED8222500FDC6BC /* Lottie */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		6A8A65252ED81E1700FDC6BC /* Embed Frameworks */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 10;
+			files = (
+			);
+			name = "Embed Frameworks";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
 		6A8A65052ED81D5300FDC6BC /* Animations.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Animations.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -36,6 +53,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				6A8A65282ED8222500FDC6BC /* Lottie in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -68,6 +86,7 @@
 				6A8A65012ED81D5300FDC6BC /* Sources */,
 				6A8A65022ED81D5300FDC6BC /* Frameworks */,
 				6A8A65032ED81D5300FDC6BC /* Resources */,
+				6A8A65252ED81E1700FDC6BC /* Embed Frameworks */,
 			);
 			buildRules = (
 			);
@@ -78,6 +97,7 @@
 			);
 			name = Animations;
 			packageProductDependencies = (
+				6A8A65272ED8222500FDC6BC /* Lottie */,
 			);
 			productName = Animations;
 			productReference = 6A8A65052ED81D5300FDC6BC /* Animations.app */;
@@ -107,6 +127,9 @@
 			);
 			mainGroup = 6A8A64FC2ED81D5300FDC6BC;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				6A8A65262ED8222500FDC6BC /* XCRemoteSwiftPackageReference "lottie-spm" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 6A8A65062ED81D5300FDC6BC /* Products */;
 			projectDirPath = "";
@@ -345,6 +368,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		6A8A65262ED8222500FDC6BC /* XCRemoteSwiftPackageReference "lottie-spm" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/airbnb/lottie-spm.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 4.5.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6A8A65272ED8222500FDC6BC /* Lottie */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 6A8A65262ED8222500FDC6BC /* XCRemoteSwiftPackageReference "lottie-spm" */;
+			productName = Lottie;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 6A8A64FD2ED81D5300FDC6BC /* Project object */;
 }
