@@ -11,11 +11,13 @@ class ViewController: UIViewController {
 
     override func viewDidLoad() {
         super.viewDidLoad()
-        let fish = LoaderView()
-        fish.frame.size = CGSize(width: 400, height: 400)
-        fish.center = self.view.center
-        view.addSubview(fish)
+        let loaderView = LoaderView()
+        loaderView.frame.size = CGSize(width: 400, height: 400)
+        loaderView.center = self.view.center
+        view.addSubview(loaderView)
         view.backgroundColor = .cyan
+        
+        loaderView.playAnimation(named: "bird")
     }
 
 }

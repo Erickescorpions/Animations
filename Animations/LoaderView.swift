@@ -10,6 +10,8 @@ import Lottie
 
 class LoaderView: UIView {
 
+    var animationView: LottieAnimationView!
+    
     override init(frame: CGRect) {
         super.init(frame: frame)
         commonInit()
@@ -21,13 +23,13 @@ class LoaderView: UIView {
     }
     
     private func commonInit() {
-        let animationView = LottieAnimationView(name: "404")
+        animationView = LottieAnimationView()
         animationView.frame = CGRect(x: 0, y: 0, width: 400, height: 400)
         animationView.center = self.center
         animationView.contentMode = .scaleAspectFill
         self.addSubview(animationView)
-        animationView.play()
         animationView.translatesAutoresizingMaskIntoConstraints = false
+        animationView.loopMode = .loop
         
         NSLayoutConstraint.activate([
             animationView.centerXAnchor.constraint(equalTo: self.centerXAnchor),
@@ -35,6 +37,13 @@ class LoaderView: UIView {
             animationView.widthAnchor.constraint(equalToConstant: 200),
             animationView.heightAnchor.constraint(equalToConstant: 200)
         ])
+    }
+    
+    func playAnimation(named animationName: String) {
+        let animation = LottieAnimation.named(animationName)
+        animationView.animation = animation
+        
+        animationView.play()
     }
 
 }
