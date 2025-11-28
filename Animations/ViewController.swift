@@ -7,29 +7,39 @@
 
 import UIKit
 
+struct Animation {
+    let name: String
+    let backgroundColor: UIColor
+}
+
 class ViewController: UIViewController {
 
     var loaderView: LoaderView!
     var segmentedControl: UISegmentedControl!
+    let animations = [
+        Animation(name: "404", backgroundColor: .systemRed),
+        Animation(name: "bird", backgroundColor: .systemCyan),
+        Animation(name: "running-cat", backgroundColor: .systemOrange)
+    ]
+    let segmentControlNames = ["Error 404", "Pajarito", "Gatito"]
     
     override func viewDidLoad() {
         super.viewDidLoad()
         setupUI()
+        
+        playAnimation(for: animations.first!)
+        segmentedControl.addTarget(self, action: #selector(changeAnimation), for: .valueChanged)
     }
     
     private func setupUI() {
         loaderView = LoaderView()
         loaderView.frame.size = CGSize(width: 400, height: 400)
         loaderView.center = view.center
-        view.backgroundColor = .cyan
+        
 
-        loaderView.playAnimation(named: "bird")
+        segmentedControl = UISegmentedControl(items: segmentControlNames)
 
-        segmentedControl = UISegmentedControl(items: [
-            "Anim1", "Anim2", "Anim3",
-        ])
-
-        segmentedControl.selectedSegmentIndex = UISegmentedControl.noSegment
+        segmentedControl.selectedSegmentIndex = 0
         segmentedControl.translatesAutoresizingMaskIntoConstraints = false
         
         view.addSubview(loaderView)
@@ -42,5 +52,14 @@ class ViewController: UIViewController {
             segmentedControl.heightAnchor.constraint(equalToConstant: 30)
         ])
     }
-
+    
+    func playAnimation(for animation: Animation) {
+        loaderView.playAnimation(named: animation.name)
+        view.backgroundColor = animation.backgroundColor
+    }
+    
+    // MARK: Acciones
+    @objc func changeAnimation(_ sender: UISegmentedControl) {
+        playAnimation(for: animations[sender.selectedSegmentIndex])
+    }
 }
